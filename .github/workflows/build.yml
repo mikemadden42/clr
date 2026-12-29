@@ -11,20 +11,20 @@ jobs:
           [
             ubuntu-22.04,
             ubuntu-24.04,
+            ubuntu-26.04,
             windows-2025,
             windows-2022,
             macos-26,
             macos-15,
-            macos-14,
+            xcode-27,
           ]
         toolchain: [stable, beta, nightly]
     steps:
-      - name: Install latest nightly
-        uses: actions-rs/toolchain@v1
+      - name: Install toolchain
+        uses: dtolnay/rust-toolchain@master
         with:
           toolchain: ${{ matrix.toolchain }}
-          override: true
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: Swatinem/rust-cache@v2
       - name: Build
         working-directory: ./hello
@@ -40,13 +40,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Install latest stable
-        uses: actions-rs/toolchain@v1
+        uses: dtolnay/rust-toolchain@master
         with:
           toolchain: stable
-          override: true
           components: clippy
       - name: Checkout sources
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - uses: Swatinem/rust-cache@v2
       - name: Cargo Clippy
         working-directory: ./hello
@@ -57,13 +56,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Install latest stable
-        uses: actions-rs/toolchain@v1
+        uses: dtolnay/rust-toolchain@master
         with:
           toolchain: stable
-          override: true
           components: rustfmt
       - name: Checkout sources
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Check Formatting
         working-directory: ./hello
         run: cargo fmt --all -- --check
